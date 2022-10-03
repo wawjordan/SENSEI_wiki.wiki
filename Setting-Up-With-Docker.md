@@ -34,9 +34,41 @@ To generate your Docker container through the command line, we just have to run 
 This will create your docker container and it will now appear on Docker Desktop. If you did not pull the image from Docker Hub make sure to replace "nrand/sensei" with whatever you called your locally built image. The name of your container can also be modified by replacing "Sensei" with your desired name. Further customization and options are available and can be found at the following link: https://docs.docker.com/engine/reference/commandline/create/
 
 ### Docker Desktop Generation
-This is my preferred method as it is very straightforward and simple. Just navigate into the "Images" page within Docker Desktop where you should see your new SENSEI image listed. Hover over it and click the "Run" button and follow the brief steps regarding manual customization such as custom naming that follow, and then your container will be created! You can go check it out on the "Containers" page to ensure that it went through!
+This is my preferred method as it is very straightforward and simple. Just navigate into the "Images" page within Docker Desktop where you should see your new SENSEI image listed. Hover over it and click the "Run" button and follow the quick steps regarding manual customization such as custom naming that follow, and then your container will be created! You can go check it out on the "Containers" page to ensure that it went through!
 
 ![image](https://user-images.githubusercontent.com/56923966/193469697-4035a365-f19e-47f2-8cd7-aca990b5b53e.png)
+
+## Running & Accessing Your Container
+Now that you have your container created you can finally access and begin using it! There are 3 main ways that I am aware of to enter the container environment, and I will outline each of them below. Any will work, so choose what you think will fit your workflow and preferences best! I personally prefer the VS Code integrated environment, but both other command line options are also good assuming you like development in the command line.
+
+### Command Line Access
+We can run and access our Docker container entirely from the command line. First we need to get the container up and running, which we can do with the following command (replace Sensei with your container name):
+
+`docker start Sensei`
+
+Now that our container is running we just have to "attach" our command line to it (which basically places us inside the container environment). This can be done by running this next command:
+
+`docker attach Sensei`
+
+Now your command line should shift over to within the Container, and you can do any normal commands and actions just like you would on your local machine!
+
+### Docker Desktop Command Line Access
+
+Running and accessing your container from the Docker Desktop GUI is very straightforward. First, navigate to the Containers page where you should see your recently created container. In order to start the container hover over the container and click the play button:
+
+![image](https://user-images.githubusercontent.com/56923966/193578630-35a79f24-3e09-4038-ae6e-caf1baf45200.png)
+
+Then, just click the command line interface button that appears once the container has started:
+
+![image](https://user-images.githubusercontent.com/56923966/193578826-7ea42d96-6090-4015-a3d7-8a28d7d1445f.png)
+
+With that, a Terminal window should appear that is within the Container environment! This does not by default open the bash window, so you have to run the following command in the command line in order to get bash open:
+
+`/bin/bash`
+
+Now you can do any normal commands and actions just like you would on your local machine, but it is isolated within the Docker container.
+
+### VS Code Integrated Remote Access
 
 
 
