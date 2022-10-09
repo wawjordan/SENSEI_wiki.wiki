@@ -42,7 +42,7 @@ This is my preferred method as it is very straightforward and simple. Just navig
 Now that you have your container created you can finally access and begin using it! There are 3 main ways that I am aware of to enter the container environment, and I will outline each of them below. Any will work, so choose what you think will fit your workflow and preferences best! I personally prefer the VS Code integrated environment, but both other command line options are also good assuming you like development in the command line.
 
 ### Command Line Access
-We can run and access our Docker container entirely from the command line. First we need to get the container up and running, which we can do with the following command (replace Sensei with your container name):
+We can run and access our Docker container entirely from the command line. First, we need to get the container up and running, which we can do with the following command (replace Sensei with your container name):
 
 `docker start Sensei`
 
@@ -69,6 +69,19 @@ With that, a Terminal window should appear that is within the Container environm
 Now you can do any normal commands and actions just like you would on your local machine, but it is isolated within the Docker container.
 
 ### VS Code Integrated Remote Access
+Our first step for accessing our container through VS Code is to actually download it, which can be done at the following link: https://code.visualstudio.com/download. Once it is downloaded just open it up and you are ready to go on to the next step.
+
+Now we want to start our container, this can be done from within VS Code or within the Docker Desktop. In order to do it within VS Code create a new terminal within VS Code or just on your local machine and type the following command (replace Sensei with your container name):
+
+`docker start Sensei`
+
+If you want to start it through Docker Desktop, just launch the application, navigate to the containers page, and click the play button on the container you just created. Both of these methods will get your container up and running.
+
+All we have left to do now is to attach our VS Code to the container, kind of like remote access to another computer (but the other computer is our container). We do this by running a VS Code command from the Command Palette which can be accessed by the shortcut `Ctrl+Shift+P`. Once this is open, search for the "Remote-Containers: Attach to Running Container..." option and select it. This should pop up a list of currently running containers on your machine. Go ahead and select the container you just created for running Sensei. 
+
+This will open up a new instance of VS Code that is remotely connected to your container! All files and changes within this instance of VS Code are encapsulated within the container, including your OS and packages.
+
+
 
 
 
