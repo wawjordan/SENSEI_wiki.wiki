@@ -81,6 +81,41 @@ All we have left to do now is to attach our VS Code to the container, kind of li
 
 This will open up a new instance of VS Code that is remotely connected to your container! All files and changes within this instance of VS Code are encapsulated within the container, including your OS and packages.
 
+## Cloning Sensei
+There are a variety of authentication methods supported by Git that can be accessed from the command line, however, the method discussed here can be set up once to remove the need for passwords and further authentication in the future. This method will utilize a Personal Access Token (PAT) that is encrypted and stored locally within your container to be utilized in cases where authentication is needed (such as contributing to the SENSEI repository).
+
+The first step is to create the local stores within your container, which we will do with the help of the `gpg` and `pass` packages. First, we need to create a GPG Key Pair on our system by running the following command and filling out the given prompts:
+
+`gpg --gen-key`
+
+This should produce a lot of output, which at the end shows a long string of characters which is your GPG ID, we just need to take the last 8 characters of this key, append "0x" to the front, and use it in our next command. For example, the bottom of the output when I produced my key looked like this:
+
+![image](https://user-images.githubusercontent.com/56923966/194775376-4e4c18da-92aa-4302-81fe-77c2cacdd6b7.png)
+
+I extracted the 8 characters and appended the "0x" to the front with left me with the proper id: "0xEB39D262". We then use that in the next command which helps us initialize our key pair:
+
+`pass init 0xEB39D262`
+
+Finally, we can tell our Git Credential Manager (GCM) that we intend to use gpg as our storage method by running the following command:
+
+`git config --global credential.credentialStore gpg`
+
+Next, we have to actually generate our Personal Access Token, which can be done through the GitHub website by navigating to "Settings" in the top right expandable menu within your profile, then to "Developer Settings", and finally to "Personal access tokens". Within here we click to generate a new PAT, call it whatever you like, and give it full access to everything (or whatever your preferences are for this). Finally, generate the token and make sure to copy it into your clipboard as once you navigate away from this page you will not be able to get it back!
+
+Now we can finally clone the SENSEI repository through HTTPS by running the following command in the directory in which you desire SENSEI to live in your container:
+
+`git clone https://github.com/cjroy/SENSEI.git`
+
+This should ask if you want to use OAuth Apps or a PAT, select PAT, and paste it from your clipboard. This should then prompt you to type in the gpg password that you just previously set up, which you can enter, and then SENSEI should begin the cloning process! After this, you will not need your PAT anymore as it is stored and encrypted within your container, and you no longer need to worry about authentication with GitHub! (You may need to enter the gpg password once or twice more to get everything running smoothly, so make sure to remember this in the meantime though)!
+
+## Conclusion
+With that, you are all ready to go with utilizing SENSEI within your brand-new Docker container! Your next steps are to build and test SENSEI, which can be done through the steps documented on the "[Building Sensei](https://github.com/cjroy/SENSEI/wiki/Setting-Up-SENSEI#building-sensei)" portion of the wiki!
+
+If you have any questions at all regarding this guide please feel free to reach out to me at nrand02@vt.edu and I would be more than happy to help you get things up and running!
+
+
+
+
 
 
 
