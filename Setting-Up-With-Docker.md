@@ -81,7 +81,7 @@ All we have left to do now is to attach our VS Code to the container, kind of li
 
 This will open up a new instance of VS Code that is remotely connected to your container! All files and changes within this instance of VS Code are encapsulated within the container, including your OS and packages.
 
-## Cloning Sensei
+## Cloning SENSEI
 There are a variety of authentication methods supported by Git that can be accessed from the command line, however, the method discussed here can be set up once to remove the need for passwords and further authentication in the future. This method will utilize a Personal Access Token (PAT) that is encrypted and stored locally within your container to be utilized in cases where authentication is needed (such as contributing to the SENSEI repository).
 
 The first step is to create the local stores within your container, which we will do with the help of the `gpg` and `pass` packages. First, we need to create a GPG Key Pair on our system by running the following command and filling out the given prompts:
@@ -112,12 +112,5 @@ This should ask if you want to use OAuth Apps or a PAT, select PAT, and paste it
 With that, you are all ready to go with utilizing SENSEI within your brand-new Docker container! Your next steps are to build and test SENSEI, which can be done through the steps documented on the "[Building Sensei](https://github.com/cjroy/SENSEI/wiki/Setting-Up-SENSEI#building-sensei)" portion of the wiki!
 
 If you have any questions at all regarding this guide please feel free to reach out to me at nrand02@vt.edu and I would be more than happy to help you get things up and running!
-
-
-
-
-
-
-
 
 
